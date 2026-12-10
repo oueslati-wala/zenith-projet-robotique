@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "img": 96,
+  "classes": [
+    "metal",
+    "organic",
+    "paper",
+    "plastic"
+  ],
+  "params": 415332,
+  "acc_float": 0.8690476190476191,
+  "acc_int8": 0.7761904761904762,
+  "int8_kb": 632.3125,
+  "in_scale": 1.0,
+  "in_zero": -128,
+  "thresholds": {
+    "0.5": {
+      "known_kept": 0.9571428571428572,
+      "acc_on_kept": 0.8059701492537313,
+      "unknown_rejected": 0.0775
+    },
+    "0.6": {
+      "known_kept": 0.9142857142857143,
+      "acc_on_kept": 0.8307291666666666,
+      "unknown_rejected": 0.20125
+    },
+    "0.7": {
+      "known_kept": 0.8761904761904762,
+      "acc_on_kept": 0.842391304347826,
+      "unknown_rejected": 0.29625
+    },
+    "0.8": {
+      "known_kept": 0.819047619047619,
+      "acc_on_kept": 0.8575581395348837,
+      "unknown_rejected": 0.42
+    },
+    "0.9": {
+      "known_kept": 0.7476190476190476,
+      "acc_on_kept": 0.8789808917197452,
+      "unknown_rejected": 0.575
+    }
+  }
+}
