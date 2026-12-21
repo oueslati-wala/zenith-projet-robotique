@@ -1,0 +1,13 @@
+# EcoSort - bibliotheques Python (testees avec Python 3.12, Windows)
+# Installation : python -m pip install -r requirements.txt
+
+# --- Simulation Pygame (simulation_pygame/)
+pygame>=2.6
+numpy>=1.26
+pillow>=10.0
+opencv-python>=4.10
+ai-edge-litert>=2.0
+
+# --- Pont PC <-> Arduino Uno (pc_bridge/) : facultatif, enlever le # si besoin
+# tensorflow>=2.18
+# pyserial>=3.5
