@@ -1,0 +1,9 @@
+# Wokwi pour VS Code : simulation du circuit + port série exposé pour pc_bridge.py
+# 1) Arduino IDE : Croquis -> "Exporter les binaires compilés" (crée build/arduino.avr.uno/)
+# 2) VS Code : F1 -> "Wokwi: Start Simulator"
+# 3) python ../../pc_bridge/pc_bridge.py --port rfc2217://localhost:4000 --model ecosort_int8.tflite --images ../../simulation_pygame/images
+[wokwi]
+version = 1
+firmware = 'build/arduino.avr.uno/sketch.ino.hex'
+elf = 'build/arduino.avr.uno/sketch.ino.elf'
+rfc2217ServerPort = 4000
