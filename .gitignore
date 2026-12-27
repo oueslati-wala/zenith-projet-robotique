@@ -5,3 +5,5 @@ sauvegarde_10dec2026.zip
 .DS_Store
 .vscode/
 .idea/
+.pytest_cache/
+.venv/

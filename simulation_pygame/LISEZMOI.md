@@ -11,7 +11,7 @@ Jumeau numérique de la poubelle intelligente : capteur ultrason, caméra, **mod
 Ouvrir **PowerShell** (menu Démarrer → « PowerShell »), puis :
 
 ```powershell
-cd "C:\Users\Atallah\OneDrive\Bureau\EcoSort\EcoSort\simulation_pygame"
+cd simulation_pygame        # depuis la racine du dépôt
 python ecosort_sim.py
 ```
 

@@ -1,0 +1,128 @@
+{
+  "modele": "4.0.0-2a0277de094c",
+  "tests_ok": true,
+  "simulation": {
+    "images_connues": 200,
+    "images_inconnues": 200,
+    "justesse_sans_rejet": 0.93,
+    "seuil": 0.7,
+    "avec_rejet": {
+      "bien_tries": 0.8,
+      "connus_mauvaise_poubelle": 0.01,
+      "connus_rejetes": 0.19,
+      "inconnus_rejetes": 0.52
+    },
+    "par_seuil": {
+      "0.50": {
+        "bien_tries": 0.91,
+        "connus_mauvaise_poubelle": 0.05,
+        "connus_rejetes": 0.04,
+        "inconnus_rejetes": 0.16
+      },
+      "0.60": {
+        "bien_tries": 0.865,
+        "connus_mauvaise_poubelle": 0.025,
+        "connus_rejetes": 0.11,
+        "inconnus_rejetes": 0.385
+      },
+      "0.70": {
+        "bien_tries": 0.8,
+        "connus_mauvaise_poubelle": 0.01,
+        "connus_rejetes": 0.19,
+        "inconnus_rejetes": 0.52
+      },
+      "0.80": {
+        "bien_tries": 0.745,
+        "connus_mauvaise_poubelle": 0.005,
+        "connus_rejetes": 0.25,
+        "inconnus_rejetes": 0.695
+      },
+      "0.90": {
+        "bien_tries": 0.54,
+        "connus_mauvaise_poubelle": 0.0,
+        "connus_rejetes": 0.46,
+        "inconnus_rejetes": 0.895
+      }
+    },
+    "inference_pc_ms": {
+      "moyenne": 1.1668254985124804,
+      "p95": 1.5228999545797701
+    }
+  },
+  "baseline": {
+    "methode": "histogramme RGB 3x16 + regression logistique",
+    "images": 200,
+    "parametres": 196,
+    "justesse_equilibree_cv5": 0.4125,
+    "ecart_type": 0.055551215108222425
+  },
+  "flux_zone_vide": {
+    "minutes": 10,
+    "images": 9000,
+    "declenchements": 0
+  },
+  "flux_objets": {
+    "objets": 60,
+    "part_inconnus": 0.25,
+    "ouvertures_a_tort_par_seuil": {
+      "0.70": {
+        "moyenne": 7.6835,
+        "p95": 12.0,
+        "dont_dechets_connus": 0.454
+      },
+      "0.80": {
+        "moyenne": 4.86,
+        "p95": 9.0,
+        "dont_dechets_connus": 0.2225
+      },
+      "0.90": {
+        "moyenne": 1.588,
+        "p95": 4.0,
+        "dont_dechets_connus": 0.0
+      }
+    }
+  },
+  "notebook": {
+    "confusion": [
+      [
+        477,
+        58,
+        65,
+        3
+      ],
+      [
+        28,
+        930,
+        38,
+        6
+      ],
+      [
+        19,
+        16,
+        457,
+        0
+      ],
+      [
+        6,
+        9,
+        12,
+        247
+      ]
+    ],
+    "rappel": {
+      "photos réelles": [
+        69.6,
+        87.0,
+        96.8,
+        95.3
+      ],
+      "images web": [
+        83.3,
+        94.2,
+        91.0,
+        81.9
+      ]
+    }
+  },
+  "compilation": null
+}

@@ -1241,7 +1241,7 @@ def run_gui(model, picker, th, stats, opts, rng_np):
         step(now, dt)
         draw()
         pygame.display.flip()
-        if opts.screenshot and not st["shot_done"] and st["phase"] == "chute":
+        if opts.screenshot and not st["shot_done"] and st["phase"] in ("chute", "rejet"):
             pygame.image.save(screen, opts.screenshot)
             st["shot_done"] = True
         if opts.max_objects and st["processed"] >= opts.max_objects and st["phase"] == "attente":
@@ -1274,7 +1274,7 @@ def main():
     ap.add_argument("--image", help="trier cette image au demarrage (comme le bouton Importer)")
     ap.add_argument("--headless", type=int, metavar="N", help="traiter N images sans fenetre et afficher les mesures")
     ap.add_argument("--max-objects", type=int, default=0, help="fermer la fenetre apres N objets")
-    ap.add_argument("--screenshot", help="enregistrer une capture d'ecran (PNG) pendant la premiere chute")
+    ap.add_argument("--screenshot", help="enregistrer une capture d'ecran (PNG) du premier tri ou rejet")
     ap.add_argument("--log", default=os.path.join(HERE, "simulation_log.csv"))
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()

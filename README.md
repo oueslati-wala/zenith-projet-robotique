@@ -22,6 +22,10 @@ The project includes a desktop simulation, Arduino Uno and Wokwi demonstrations,
 | `robotique (9).ipynb` | Current model-training/export notebook. |
 | `notebook/` | Additional training and experimentation notebooks. |
 | `requirements.txt` | Python dependencies for the Pygame simulation. |
+| `requirements-dev.txt` | Same, plus the tools used by the tests and the pipeline. |
+| `tests/` | Automatic tests: embedded model = Python model, consistent constants, edge cases, full scenario. |
+| `outils/` | `pipeline.py` (one-command verification), `export_c.py` (`.tflite` → C headers), `figures.py`. |
+| `docs/` | Specification (*cahier des charges*) and technical report (Word and PDF, in French), figures, `mesures.json`. |
 
 ## How it works
 
@@ -75,6 +79,34 @@ Useful modes (run from `simulation_pygame/`):
 | `python cameras.py` | List available cameras. |
 
 See [simulation_pygame/LISEZMOI.md](simulation_pygame/LISEZMOI.md) for keyboard controls, camera setup, metrics, troubleshooting, and further options. The simulator writes its run history to `simulation_log.csv` and may create capture/correction files alongside the simulator; generated captures are ignored by Git.
+
+## Verify everything with one command
+
+From the project root:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python outils/pipeline.py              # tests, evaluation, 10-minute stream test, figures (about 1 min)
+python outils/pipeline.py --compiler   # also compiles the sketches and records Flash / RAM
+```
+
+Results are written to `docs/mesures.json` and `docs/figures/`; the exit code is non-zero if a test fails. `--compiler`
+needs `arduino-cli` (bundled with Arduino IDE 2, or set `ARDUINO_CLI`), the `esp32` core and the two ESP32 libraries.
+
+To deploy a new model, regenerate the C headers and the self-test vectors, then verify:
+
+```powershell
+python outils/export_c.py --ecrire path\to\model.tflite --version 4.1.0
+python outils/pipeline.py --compiler
+```
+
+## Architecture and wiring
+
+![Architecture](docs/figures/fig1_architecture.png)
+
+![ESP32-S3 wiring](docs/figures/fig2_cablage.png)
+
+The wiring figure is generated from `esp32s3_ecosort/config.h`, so it follows the firmware pins.
 
 ## Arduino Uno: Pygame inference and physical servos
 
@@ -133,6 +165,15 @@ The current workflow is documented in `robotique (9).ipynb` and is intended to r
 The notebook is the source of truth for dataset preparation and model-export steps. Review its dataset licenses and terms before redistribution of any source data or derived images.
 
 ## Results and limitations
+
+| Measure | Target | Result |
+|---|---|---|
+| int8 accuracy, 703 real test photos | ≥ 85 % | 86.6 % |
+| Known waste in the wrong bin (threshold 0.70) | ≤ 5 % | 2.8 % |
+| Out-of-category items rejected | ≥ 50 % | 55.1 % |
+| Detection-to-lid latency | ≤ 2 s | 152 ms (simulation; not measured on the board yet) |
+
+Full analysis: [technical report](docs/Rapport_EcoSort_S5.pdf).
 
 The simulator's measurement output is useful for demonstrations and comparisons, but it is not a substitute for evaluating on a separate, representative test set. Dataset images may overlap with training data, and PC inference timings do not predict ESP32-S3 performance. A four-class classifier must choose among its known classes unless the rejection rule or another unknown-detection mechanism rejects the input. Validate thresholds and real-world performance before relying on any sorting decision.
 

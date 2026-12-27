@@ -1,0 +1,5 @@
+# EcoSort - outils de verification (tests, pipeline, figures), en plus de la simulation
+-r requirements.txt
+pytest>=8
+matplotlib>=3.8
+scikit-learn>=1.4
