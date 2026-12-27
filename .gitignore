@@ -1,5 +1,7 @@
-.venv/
 __pycache__/
 *.pyc
+simulation_pygame/captures/
+sauvegarde_10dec2026.zip
+.DS_Store
 .vscode/
-
+.idea/

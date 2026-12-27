@@ -1,0 +1,402 @@
+{
+  "version": 1,
+  "author": "Groupe Zenith - EcoSort",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 120,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrason",
+      "top": -90,
+      "left": 20,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 340,
+      "left": 330,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_plastique",
+      "top": 20,
+      "left": 560,
+      "attrs": {
+        "color": "yellow",
+        "label": "plastique"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_papier",
+      "top": 20,
+      "left": 610,
+      "attrs": {
+        "color": "blue",
+        "label": "papier"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_metal",
+      "top": 20,
+      "left": 660,
+      "attrs": {
+        "color": "white",
+        "label": "metal"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_inconnu",
+      "top": 20,
+      "left": 710,
+      "attrs": {
+        "color": "red",
+        "label": "inconnu"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 110,
+      "left": 540,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 110,
+      "left": 590,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 110,
+      "left": 640,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 110,
+      "left": 690,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 200,
+      "left": 560,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_plastique",
+      "top": -110,
+      "left": 300,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_papier",
+      "top": -110,
+      "left": 480,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_metal",
+      "top": -110,
+      "left": 660,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo_organique",
+      "top": -110,
+      "left": 840,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_organique",
+      "top": 20,
+      "left": 760,
+      "attrs": {
+        "color": "green",
+        "label": "organique"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r5",
+      "top": 110,
+      "left": 740,
+      "rotate": 90,
+      "attrs": {
+        "value": "220"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "ultrason:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "ultrason:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ultrason:TRIG",
+      "uno:9",
+      "orange",
+      []
+    ],
+    [
+      "ultrason:ECHO",
+      "uno:10",
+      "purple",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "green",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "blue",
+      []
+    ],
+    [
+      "uno:2",
+      "r1:1",
+      "gold",
+      []
+    ],
+    [
+      "r1:2",
+      "led_plastique:A",
+      "gold",
+      []
+    ],
+    [
+      "uno:3",
+      "r2:1",
+      "blue",
+      []
+    ],
+    [
+      "r2:2",
+      "led_papier:A",
+      "blue",
+      []
+    ],
+    [
+      "uno:4",
+      "r3:1",
+      "gray",
+      []
+    ],
+    [
+      "r3:2",
+      "led_metal:A",
+      "gray",
+      []
+    ],
+    [
+      "uno:5",
+      "r4:1",
+      "red",
+      []
+    ],
+    [
+      "r4:2",
+      "led_inconnu:A",
+      "red",
+      []
+    ],
+    [
+      "led_plastique:C",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "led_papier:C",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "led_metal:C",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "led_inconnu:C",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "buzzer:1",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "buzzer:2",
+      "uno:8",
+      "magenta",
+      []
+    ],
+    [
+      "servo_plastique:V+",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "servo_plastique:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "servo_plastique:PWM",
+      "uno:6",
+      "orange",
+      []
+    ],
+    [
+      "servo_papier:V+",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "servo_papier:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "servo_papier:PWM",
+      "uno:7",
+      "orange",
+      []
+    ],
+    [
+      "servo_metal:V+",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "servo_metal:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "servo_metal:PWM",
+      "uno:11",
+      "orange",
+      []
+    ],
+    [
+      "servo_organique:V+",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "servo_organique:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "servo_organique:PWM",
+      "uno:12",
+      "orange",
+      []
+    ],
+    [
+      "uno:13",
+      "r5:1",
+      "green",
+      []
+    ],
+    [
+      "r5:2",
+      "led_organique:A",
+      "green",
+      []
+    ],
+    [
+      "led_organique:C",
+      "uno:GND.3",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

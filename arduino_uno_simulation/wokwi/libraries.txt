@@ -1,0 +1,3 @@
+# Bibliothèques Wokwi (installées automatiquement)
+Servo
+LiquidCrystal I2C
