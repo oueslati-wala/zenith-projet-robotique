@@ -80,7 +80,41 @@ Useful modes (run from `simulation_pygame/`):
 
 See [simulation_pygame/LISEZMOI.md](simulation_pygame/LISEZMOI.md) for keyboard controls, camera setup, metrics, troubleshooting, and further options. The simulator writes its run history to `simulation_log.csv` and may create capture/correction files alongside the simulator; generated captures are ignored by Git.
 
-## Verify everything with one command
+## Simulation and testing
+
+The project is verified at four levels: a desktop digital-twin simulation, Wokwi hardware simulations, a firmware self-test, and an automated test/verification pipeline. Everything runs without a physical board or camera.
+
+### Desktop digital-twin simulation
+
+`simulation_pygame/ecosort_sim.py` simulates the complete sorting chain with the same int8 `.tflite` model that is embedded on the ESP32-S3, so PC results and firmware results are directly comparable:
+
+- **Full loop simulation:** object presented → presence sensing (stand-in for the HC-SR04, `< 15 cm` with debounce) → camera capture → 96 × 96 int8 input → model inference → rejection rule → the correct bin's lid opens for the modeled servo duration → lid closes. A rejected decision lights the red LED and opens nothing, exactly like the firmware.
+- **Three object sources:** dataset images with known ground truth (so accuracy is measurable), an imported image (button, `O`, or drag-and-drop), and a live camera. In camera mode, background subtraction replaces the ultrasonic sensor: a close, motionless object inside the green ROI frame is captured and sorted continuously. The camera can be the PC webcam (`C`) or a phone camera exposed to Windows (`T`; Phone Link, DroidCam, …, enumerated by `cameras.py`).
+- **Safety behaviors:** a Haar-cascade face guard never lets a face be classified into a bin, and keys inject unknown objects, sensor noise, darkness, and blur to observe the rejection behavior. Arrow keys move the rejection threshold live.
+- **Correction memory:** keys `1–5` record a correction against the model's penultimate-layer embedding (`memoire_corrections_v4.npz`); a later item whose embedding is close enough to memorized examples takes the corrected class. The int8 model itself is never modified.
+- **Hardware-in-the-loop option:** `--arduino-port COM3` forwards accepted decisions over serial to a connected Uno, which moves the matching servo.
+- **Measurements:** an on-screen "Mesures" panel and console report track known items sorted correctly, wrong-bin errors, unknown items rejected, known items wrongly rejected, and inference latency. `--headless N` processes N images without a window and prints the measurements; every run is appended to `simulation_log.csv`.
+
+### Wokwi hardware simulations
+
+- **ESP32-S3:** Wokwi has no camera, so the exported real test images (`test_images.h`) act as the camera feed. The genuine firmware runs in the simulator (`USE_CAMERA 0`, Wokwi pinout); bringing the simulated HC-SR04 below 15 cm triggers a real on-device inference and opens the matching simulated servo lid. This validates the embedded C++ inference path itself, not only the Python one.
+- **Arduino Uno:** the Uno sketch implements sensing, decision, LCD/LED/servo actuation only. It sends `CAPTURE` and waits for a `class,confidence` prediction — typed in the serial monitor for the pure Wokwi demonstration, or supplied by `pc_bridge/pc_bridge.py` (webcam + int8 model on the PC) on a real board. A 3 s timeout falls back to Unknown, so a missing prediction never opens a bin.
+
+### Firmware self-test
+
+At startup, `esp32s3_ecosort.ino` replays the exported test images through the on-device TFLite Micro interpreter and compares each int8 output vector with the outputs Python computed at export time ("C = Python" auto-test, ±1 tolerance). A mismatch means the embedded `model_data.h` does not correspond to the evaluated `.tflite`, and the firmware reports it before any bin can open.
+
+### Automated tests
+
+`tests/test_ecosort.py` (run with `python -m pytest tests -q`) verifies, without any board or camera:
+
+- **Artifact identity:** the `model_data.h` byte array equals the `.tflite` file, the firmware and simulator folders carry identical model files, and Python reproduces the firmware's self-test vectors.
+- **Constant coherence:** class list, rejection threshold (0.70), and model version agree across the model card, simulator, ESP32 header, and Uno sketch; the Wokwi ESP32 `diagram.json` wiring matches the GPIOs declared in `config.h`.
+- **Requirement budgets:** real-photo int8 accuracy ≥ 85 %, float→int8 drop ≤ 2 points, wrong-bin rate ≤ 5 %, and the configured tensor arena covers the model card's estimated arena.
+- **Edge cases and safety:** rejection-rule boundary at 0.6999/0.70, uniform black and gray frames (masked camera, empty scene) rejected, face guard triggers only inside the ROI, presence sensor returns far/empty → near/object → far/empty correctly, and the Uno source contains the timeout-to-Unknown fallback.
+- **End-to-end scenario:** the real GUI runs headless (`--auto`, three objects) and the test asserts three logged decisions, a saved screenshot, and detection-to-lid latency under 2 s.
+
+### One-command verification pipeline
 
 From the project root:
 
@@ -92,6 +126,17 @@ python outils/pipeline.py --compiler   # also compiles the sketches and records 
 
 Results are written to `docs/mesures.json` and `docs/figures/`; the exit code is non-zero if a test fails. `--compiler`
 needs `arduino-cli` (bundled with Arduino IDE 2, or set `ARDUINO_CLI`), the `esp32` core and the two ESP32 libraries.
+It compiles both sketches (ESP32-S3 with OPI PSRAM / huge-app partition, and the Uno) and records the Flash/RAM
+section sizes against the specification budgets. It also harvests the confusion matrix and per-class recalls from the
+training notebook's saved outputs (2,371 held-out test images) so the report's numbers stay synchronized with the
+repository's artifacts.
+
+The pipeline produces the following measurements, recorded in `docs/mesures.json`:
+
+- **Evaluation on the 400 bundled images** (200 known, 200 out-of-category): 93 % accuracy without rejection; at the 0.70 threshold, 80 % correctly sorted, 1 % wrong bin, 19 % of known items rejected, 52 % of unknowns rejected; a threshold sweep from 0.50 to 0.90 documents the sorted / wrong-bin / rejected trade-off. PC inference averages 1.17 ms (p95: 1.52 ms).
+- **Baseline comparison:** an RGB-histogram + logistic-regression classifier reaches ~41 % balanced accuracy in 5-fold cross-validation, which justifies the CNN choice.
+- **Empty-scene robustness:** 10 simulated minutes of camera noise and ±15 % lighting variation on an empty zone produce zero false sorting triggers.
+- **Session stress test:** over a 60-object session with 25 % out-of-category items, wrongful lid openings drop from about 7.7 at threshold 0.70 to about 1.6 at threshold 0.90.
 
 To deploy a new model, regenerate the C headers and the self-test vectors, then verify:
 
